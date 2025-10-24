@@ -30,12 +30,6 @@ npm run dev
 ```
 
 Open [http://localhost:5173](http://localhost:5173) in your browser.
-The app will automatically reload when you make changes.
 
----
-
-```javascript
-const apiKey = import.meta.env.VITE_API_KEY;
-```
 
 
