@@ -13,6 +13,9 @@ export default function Home() {
   const [error, setError] = useState("");
   const [unit, setUnit] = useState("C"); 
 
+
+
+  //  Fetch the previous weather data fro local storage when the app is opened.
   useEffect(() => {
     const last = localStorage.getItem("lastCity");
     const lastUnit = localStorage.getItem("unit");
@@ -24,11 +27,15 @@ export default function Home() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+
+  // Accessing the open weather api to get realtime weather data.
   async function fetchWeather(q, targetUnit = unit) {
     if (!q) return;
     setLoading(true);
     setError("");
     setWeather(null);
+    
+    // try-catch for proper error handling
     try {
       const url = `https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(
         q
@@ -40,7 +47,7 @@ export default function Home() {
       }
       const data = await res.json();
 
-      
+      // Temperature conversion from Kelvin to Celsius and Fahrenheit
       const kelvin = data.main.temp;
       const celsius = kelvin - 273.15;
       const fahrenheit = (celsius * 9) / 5 + 32;
@@ -53,7 +60,9 @@ export default function Home() {
         tempF: Number(fahrenheit.toFixed(1)),
       };
       setWeather(weatherObj);
-      // Save last searched city and unit
+
+
+      // Save last searched city and unit in local storage
       localStorage.setItem("lastCity", q);
       localStorage.setItem("unit", targetUnit);
     } catch (err) {
@@ -86,7 +95,9 @@ export default function Home() {
           </button>
         </div>}
 
-        {loading && <div className="loader">Loading...</div>}
+        {loading && (<div className="loader-spinner">
+    <div className="spinner"></div>
+  </div>)}
 
         {error && <div className="error">{error}</div>}
 
