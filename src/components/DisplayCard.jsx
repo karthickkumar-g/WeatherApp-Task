@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { WiDaySunny, WiCloud, WiRain, WiSnow, WiThunderstorm, WiFog } from "react-icons/wi";
 import { FaLocationDot } from "react-icons/fa6";
 
+
+// Icons for different weather conditions
 const weatherIcons = {
   Clear: <WiDaySunny size={100} color="#FFD700" />,
   Clouds: <WiCloud size={100} color="#ECEFF1" />,
@@ -28,6 +30,7 @@ const DisplayCard = ({ weather, unit = "C" }) => {
     Mist: "linear-gradient(135deg, #B0BEC5, #ECEFF1)",
   };
 
+  
   const bg = gradientMap[main] || gradientMap.Clear;
 
   return (

@@ -1,5 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Montserrat:wght@400;600&display=swap");
 
+
+/* for variables */
 :root {
   --accent: #4f46e5;
   --text: #111827;
@@ -26,6 +28,8 @@ body, html, #root {
   overflow-x: hidden;
   padding: 0;
 }
+
+/* Loader Styles */
 .loader-spinner {
   display: flex;
   justify-content: center;
@@ -159,6 +163,7 @@ body, html, #root {
   color: var(--muted);
 }
 
+/* Display card  */
 .enhanced-card {
   position: relative;
   width: 100%;
@@ -170,11 +175,8 @@ body, html, #root {
   overflow: hidden;
   animation: fadeIn 0.8s ease;
   margin-top: 20px;
-
   transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  
-              
+              box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1);              
 }
 
 .enhanced-card:hover {
@@ -242,6 +244,7 @@ body, html, #root {
   font-weight: 500;
 }
 
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -253,6 +256,7 @@ body, html, #root {
   }
 }
 
+/* for mobile view  */
 @media (max-width: 480px) {
   .app {
     padding: 24px 12px;
@@ -315,6 +319,7 @@ body, html, #root {
   }
 }
 
+/* for desktop */
 @media (min-width: 1025px) {
   .app {
     max-width: 900px;
